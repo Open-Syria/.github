@@ -1,162 +1,158 @@
 # OpenSyria
 
-[![Website](https://img.shields.io/badge/website-opensyria.org-0f766e)](https://opensyria.org)
-[![Stars](https://img.shields.io/github/stars/Open-Syria/open-syria?style=flat&logo=github&label=stars)](https://github.com/Open-Syria/open-syria/stargazers)
-[![Sponsor](https://img.shields.io/badge/sponsor-OpenSyria-ea4aaa?logo=githubsponsors&logoColor=white)](https://github.com/sponsors/Open-Syria)
-[![Datasets API](https://img.shields.io/badge/API-datasets--api-2563eb)](https://github.com/Open-Syria/datasets-api)
-[![Geography Dataset](https://img.shields.io/badge/data-geography-16a34a)](https://github.com/Open-Syria/data-geography)
+[![Website](https://img.shields.io/badge/website-opensyria.org-007f69)](https://opensyria.org)
+[![API Docs](https://img.shields.io/badge/API-docs-0b5fff)](https://api.opensyria.org/docs)
+[![GitHub](https://img.shields.io/badge/GitHub-Open--Syria-24292f?logo=github)](https://github.com/Open-Syria)
 
-OpenSyria is an open source data initiative for Syria.
+OpenSyria is an open source public data commons for Syria.
 
-The project builds reliable, structured, reusable public datasets for Syrian geography, education, administrative divisions, transport references, cultural heritage, telecom metadata, and other non-personal reference data.
+The project builds reliable, structured, reusable public reference datasets and a documented read-only API so developers, researchers, students, journalists, civic technologists, and community projects do not have to rebuild the same foundations from scattered PDFs, maps, directories, spreadsheets, and public databases.
 
-OpenSyria exists so developers, researchers, students, journalists, civic technologists, and community projects can use shared Syrian reference data without rebuilding the same foundations from scattered PDFs, maps, directories, spreadsheets, and public databases.
+OpenSyria focuses on public, non-personal, source-backed reference data.
 
-## Table of Contents
+## Live Services
 
-- [Current Status](#current-status)
-- [Project Model](#project-model)
-- [Initial Dataset Areas](#initial-dataset-areas)
-- [Data Principles](#data-principles)
-- [Source and Licensing Policy](#source-and-licensing-policy)
-- [Out of Scope](#out-of-scope)
-- [Public API](#public-api)
-- [Contribution Model](#contribution-model)
-- [Roadmap](#roadmap)
-- [License](#license)
-- [Vision](#vision)
+| Service | URL |
+| --- | --- |
+| Website | <https://opensyria.org> |
+| API documentation | <https://api.opensyria.org/docs> |
+| OpenAPI document | <https://api.opensyria.org/openapi.json> |
+| GitHub organization | <https://github.com/Open-Syria> |
 
-## Current Status
-
-OpenSyria is in a maintainer-led seed phase.
-
-The first phase focuses on preparing high-quality foundational datasets, defining schemas, validating sources, and building the public read-only datasets API. Public contribution will open gradually in the dataset repositories once the data model, review process, and validation rules are stable.
-
-## Project Model
-
-OpenSyria is organized around focused repositories:
+## Active Repositories
 
 | Repository | Purpose |
 | --- | --- |
-| `open-syria` | Organization overview, public roadmap, and project information |
-| `datasets-api` | Public read-only API for released datasets |
-| `data-geography` | Governorates, districts, subdistricts, cities, towns, villages, localities, coordinates, and external IDs |
-| `data-universities` | Public and private universities, campuses, faculties, and higher education institutions |
-| `data-transport` | Civil transport nodes, starting with airports and seaports from reusable sources |
-| `data-heritage` | Cultural, heritage, archaeological, museum, landmark, and World Heritage references |
-| `data-telecom` | Country code, area dialing codes, and public mobile/network prefix metadata |
+| [`website`](https://github.com/Open-Syria/website) | Public OpenSyria website |
+| [`datasets-api`](https://github.com/Open-Syria/datasets-api) | Public read-only API for released datasets |
+| [`data-geography`](https://github.com/Open-Syria/data-geography) | Syrian administrative geography dataset |
+| [`data-universities`](https://github.com/Open-Syria/data-universities) | Syrian universities and higher education reference dataset |
 
-Each dataset repository owns its canonical source files, schema, validation scripts, source attribution, contribution rules, and generated release artifacts. The API consumes versioned releases from those repositories rather than reading live branches.
+Planned or future dataset areas may include transport nodes, cultural and heritage references, telecom dialing metadata, and other reusable civic reference datasets when source and licensing requirements are clear.
 
-## Initial Dataset Areas
+## Data Flow
 
-| Dataset | Scope |
-| --- | --- |
-| Administrative geography | Governorates, districts, subdistricts, cities, towns, villages, localities, coordinates, administrative relationships, and external IDs |
-| Universities | Public and private universities, campuses, faculties, institutional names, locations, and source-backed metadata |
-| Civil transport nodes | Public airports and seaports first; railway and major bus nodes only when reusable sources are confirmed |
-| Cultural and heritage sites | World Heritage records, museums, archaeological sites, landmarks, and public cultural references |
-| Telecom dialing metadata | Country code, area dialing codes, and public mobile/network prefixes from official numbering references |
+OpenSyria separates canonical data repositories from the public API.
 
-The universities dataset will be collected and reviewed manually because institutional information often needs careful checking across official websites, public records, and historical context.
+```text
+dataset repositories -> versioned release artifacts -> verified imports -> datasets API -> public users
+```
 
-The geography dataset can use more automation, but every record still needs reviewable source attribution. Automation and AI may help with discovery, cleaning, matching, translation, and deduplication; they are not accepted as sources by themselves.
+Dataset repositories own canonical JSON files, schemas, validation scripts, source attribution, generated artifacts, and release manifests.
+
+The API consumes pinned versioned releases. It does not read live `main` branches at runtime.
+
+## Current Status
+
+The production website and public API documentation are live.
+
+Current active dataset work:
+
+- `data-geography` has a public source-backed seed release for governorates, districts, subdistricts, and localities.
+- `data-universities` is focused on reviewed public university identity data and related release artifacts.
+- `datasets-api` serves released dataset metadata, geography endpoints, university endpoints, source attribution, OpenAPI documentation, and localized response envelopes.
+
+OpenSyria remains maintainer-led while dataset models, review policy, release workflow, and contribution quality gates stabilize.
 
 ## Data Principles
 
-- **Public and non-personal**: OpenSyria focuses on reference data, not private or personal records.
-- **Source-backed**: important values should be traceable to reviewable sources.
+- **Public and non-personal**: OpenSyria publishes reference data, not private records.
+- **Source-backed**: important values should be traceable to reviewable public sources.
 - **Legally reusable**: data must come from sources that allow redistribution and reuse.
-- **Stable IDs**: public IDs should not change because a name, spelling, or source improves.
+- **Stable IDs**: public IDs should not change because names, spellings, or sources improve.
 - **Multilingual**: Arabic names, English names, transliterations, aliases, and local variants can coexist.
-- **Explicit uncertainty**: conflicting or incomplete sources should be recorded honestly.
-- **Generated exports**: JSON is the canonical source format, while CSV, SQL, YAML, XML, GeoJSON, SQLite, and API responses can be generated from it.
+- **Explicit uncertainty**: conflicts and gaps should be represented honestly.
+- **Generated exports**: JSON is canonical; CSV, SQL, YAML, XML, NDJSON, GeoJSON, SQLite, and API responses can be generated from it.
 
 ## Source and Licensing Policy
 
-Publicly visible data is not automatically open data. OpenSyria should only import or derive data from sources with clear reuse rights.
+Publicly visible information is not automatically open data.
 
-Preferred sources include public domain, CC0, CC BY, and other clearly open licenses. Sources such as OpenStreetMap, Wikidata, GeoNames, official publications, humanitarian data portals, and public statistical references may be used only when their licenses and attribution requirements are respected.
+OpenSyria should only import, derive, or redistribute data from sources with clear reuse rights, such as public domain, CC0, CC BY, official open data publications, Wikidata-compatible sources, OpenStreetMap-compatible workflows, GeoNames-compatible data, humanitarian data portals, or other sources whose license and attribution requirements can be honored.
 
 OpenSyria should not import from:
 
-- Google Maps or other commercial map databases
-- proprietary directories
-- sources with unclear licensing
-- no-redistribution or permission-required sources
-- non-commercial-only sources when the resulting data needs broad reuse
-- scraped websites whose terms do not allow dataset redistribution
-
-No external dataset should be imported unless its license allows the intended redistribution and reuse.
+- Google Maps or other commercial map databases,
+- proprietary directories,
+- sources with unclear licensing,
+- no-redistribution or permission-required sources,
+- non-commercial-only sources when broad reuse is required,
+- scraped websites whose terms do not allow dataset redistribution.
 
 ## Out of Scope
 
 OpenSyria does not collect or publish:
 
-- personal data about individuals
-- private addresses, phone numbers, IDs, student records, or account data
-- security, military, checkpoint, or surveillance-related datasets
-- unsourced political claims
-- restricted or proprietary datasets that cannot be legally redistributed
+- personal data about individuals,
+- private addresses, phone numbers, IDs, student records, or account data,
+- security, military, checkpoint, or surveillance-related datasets,
+- unsourced political claims,
+- restricted or proprietary datasets that cannot be legally redistributed.
 
-## Public API
-
-The public datasets API is maintained in `datasets-api`.
-
-It provides read-only access to released datasets, including:
-
-- dataset discovery
-- release metadata
-- search and filtering
-- pagination
-- stable record IDs
-- source attribution
-- multilingual response support
-- OpenAPI documentation
-- download metadata for released artifacts
-
-The API uses versioned dataset releases as its data contract. In production, released JSON artifacts are verified and imported into a PostgreSQL/PostGIS read model before being served.
-
-## Contribution Model
+## Contributing
 
 Public contribution is intended primarily for dataset repositories.
 
-Normal dataset contributions should focus on:
+Good dataset contributions include:
 
-- fixing incorrect records
-- adding missing records within an approved dataset scope
-- improving source attribution
-- improving names, aliases, coordinates, relationships, and metadata
-- reporting source conflicts or uncertainty
+- fixing incorrect records,
+- adding missing records within an approved dataset scope,
+- improving source attribution,
+- improving names, aliases, coordinates, relationships, and metadata,
+- reporting source conflicts or uncertainty,
+- improving documentation and examples.
 
-Schema expansions, such as adding a new field to a dataset, should go through maintainer review first. A useful field may be accepted when it has a clear public use case, available sources, validation rules, and a migration path for existing records.
+Website and API implementation work is maintainer-led. Public issues and small corrections are welcome, but broad changes should be discussed before a pull request is opened.
 
-The API repository is public but maintainer-led. Feature work for the API, website, admin tools, and platform backend is managed by the maintainers.
+Start with the repository-specific contribution guide:
+
+| Repository | Guide |
+| --- | --- |
+| `website` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/website/blob/main/CONTRIBUTING.md) |
+| `datasets-api` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/datasets-api/blob/main/CONTRIBUTING.md) |
+| `data-geography` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/data-geography/blob/main/CONTRIBUTING.md) |
+| `data-universities` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/data-universities/blob/main/CONTRIBUTING.md) |
+
+## Public API
+
+The public API is maintained in [`datasets-api`](https://github.com/Open-Syria/datasets-api).
+
+It provides:
+
+- dataset discovery,
+- release metadata,
+- geography endpoints,
+- university endpoints,
+- stable record IDs,
+- source attribution,
+- search, filtering, and pagination,
+- localized response messages,
+- OpenAPI documentation.
+
+Documentation is available at <https://api.opensyria.org/docs>.
 
 ## Roadmap
 
 Near-term priorities:
 
-1. Complete the initial `data-geography` seed dataset.
-2. Publish the first versioned geography release.
-3. Import the geography release into `datasets-api`.
-4. Prepare the first universities dataset manually.
-5. Seed transport, heritage, and telecom reference datasets from reusable sources.
-6. Publish clear contribution guides for dataset corrections and missing data.
-7. Add generated exports such as CSV, SQL, YAML, XML, GeoJSON, SQLite, and TypeScript types.
-8. Launch public documentation and contributor guidance in Arabic and English.
+1. Keep the production website and API deployment stable.
+2. Expand released geography and university coverage through reviewed source-backed updates.
+3. Improve contributor workflows for dataset corrections and missing records.
+4. Add more generated export formats where useful.
+5. Publish clearer Arabic and English contributor guidance.
+6. Evaluate the next dataset areas only after source and licensing policy is clear.
 
 ## License
 
 Each repository defines its own license.
 
-The likely structure is:
+The general project direction is:
 
-- **Code**: MIT or Apache-2.0
-- **Data**: an explicit open data license
-- **Documentation**: a permissive documentation license
+- code under a permissive open source license,
+- data under an explicit open data license,
+- documentation under a permissive documentation license.
 
-Dataset licenses will be finalized before the first public data release.
+Always check the license file in the repository you are using.
 
 ## Vision
 
