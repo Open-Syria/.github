@@ -27,15 +27,16 @@ OpenSyria focuses on public, non-personal, source-backed reference data.
 | [`datasets-api`](https://github.com/Open-Syria/datasets-api) | Public read-only API for released datasets |
 | [`data-geography`](https://github.com/Open-Syria/data-geography) | Syrian administrative geography dataset |
 | [`data-universities`](https://github.com/Open-Syria/data-universities) | Syrian universities and higher education reference dataset |
+| [`data-transport`](https://github.com/Open-Syria/data-transport) | Syrian transport locations, dated status snapshots, and route observations dataset |
 
-Planned or future dataset areas may include transport nodes, cultural and heritage references, telecom dialing metadata, and other reusable civic reference datasets when source and licensing requirements are clear.
+Planned or future dataset areas may include cultural and heritage references, telecom dialing metadata, public institution directories, and other reusable civic reference datasets when source and licensing requirements are clear.
 
 ## Data Flow
 
 OpenSyria separates canonical data repositories from the public API.
 
 ```text
-dataset repositories -> versioned release artifacts -> verified imports -> datasets API -> public users
+dataset repositories -> versioned release artifacts -> verified imports/read models -> datasets API -> public users
 ```
 
 Dataset repositories own canonical JSON files, schemas, validation scripts, source attribution, generated artifacts, and release manifests.
@@ -50,7 +51,8 @@ Current active dataset work:
 
 - `data-geography` has a public source-backed seed release for governorates, districts, subdistricts, and localities.
 - `data-universities` is focused on reviewed public university identity data and related release artifacts.
-- `datasets-api` serves released dataset metadata, geography endpoints, university endpoints, source attribution, OpenAPI documentation, and localized response envelopes.
+- `data-transport` has validated seed release artifacts for source-reviewed transport and trade locations, dated status snapshots, and high-level route observations.
+- `datasets-api` serves released dataset metadata, geography endpoints, university endpoints, source attribution, OpenAPI documentation, and localized response envelopes; transport endpoints are wired for deployment after the `data-transport` GitHub release is published.
 
 OpenSyria remains maintainer-led while dataset models, review policy, release workflow, and contribution quality gates stabilize.
 
@@ -104,14 +106,24 @@ Good dataset contributions include:
 
 Website and API implementation work is maintainer-led. Public issues and small corrections are welcome, but broad changes should be discussed before a pull request is opened.
 
+For a normal dataset contribution:
+
+1. Choose the dataset repository that owns the record.
+2. Read that repository's `CONTRIBUTING.md` and detailed `contributions/README.md`.
+3. Keep changes focused on canonical files under `data/` and source attribution unless a maintainer approved broader work.
+4. Use only public, legally reusable sources and include source links or source IDs in the pull request.
+5. Run the repository validation command before opening the pull request.
+6. Explain what changed, why it changed, which files were edited, and which sources support the change.
+
 Start with the repository-specific contribution guide:
 
-| Repository | Guide |
-| --- | --- |
-| `website` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/website/blob/main/CONTRIBUTING.md) |
-| `datasets-api` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/datasets-api/blob/main/CONTRIBUTING.md) |
-| `data-geography` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/data-geography/blob/main/CONTRIBUTING.md) |
-| `data-universities` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/data-universities/blob/main/CONTRIBUTING.md) |
+| Repository | Start here | Detailed workflow |
+| --- | --- | --- |
+| `data-geography` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/data-geography/blob/main/CONTRIBUTING.md) | [`contributions/README.md`](https://github.com/Open-Syria/data-geography/blob/main/contributions/README.md) |
+| `data-universities` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/data-universities/blob/main/CONTRIBUTING.md) | [`contributions/README.md`](https://github.com/Open-Syria/data-universities/blob/main/contributions/README.md) |
+| `data-transport` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/data-transport/blob/main/CONTRIBUTING.md) | [`contributions/README.md`](https://github.com/Open-Syria/data-transport/blob/main/contributions/README.md) |
+| `datasets-api` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/datasets-api/blob/main/CONTRIBUTING.md) | [`docs/pull-request-workflow.md`](https://github.com/Open-Syria/datasets-api/blob/main/docs/pull-request-workflow.md) |
+| `website` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/website/blob/main/CONTRIBUTING.md) | [`docs/pull-request-workflow.md`](https://github.com/Open-Syria/website/blob/main/docs/pull-request-workflow.md) |
 
 ## Public API
 
@@ -123,6 +135,7 @@ It provides:
 - release metadata,
 - geography endpoints,
 - university endpoints,
+- transport endpoints for locations, dated status snapshots, and route snapshots,
 - stable record IDs,
 - source attribution,
 - search, filtering, and pagination,
@@ -136,7 +149,7 @@ Documentation is available at <https://api.opensyria.org/docs>.
 Near-term priorities:
 
 1. Keep the production website and API deployment stable.
-2. Expand released geography and university coverage through reviewed source-backed updates.
+2. Expand released geography, university, and transport coverage through reviewed source-backed updates.
 3. Improve contributor workflows for dataset corrections and missing records.
 4. Add more generated export formats where useful.
 5. Publish clearer Arabic and English contributor guidance.
