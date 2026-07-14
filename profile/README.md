@@ -28,8 +28,9 @@ OpenSyria focuses on public, non-personal, source-backed reference data.
 | [`data-geography`](https://github.com/Open-Syria/data-geography) | Syrian administrative geography dataset |
 | [`data-universities`](https://github.com/Open-Syria/data-universities) | Syrian universities and higher education reference dataset |
 | [`data-transport`](https://github.com/Open-Syria/data-transport) | Syrian transport locations, dated status snapshots, and route observations dataset |
+| [`data-telecom`](https://github.com/Open-Syria/data-telecom) | Syrian telecom numbering reference dataset |
 
-Planned or future dataset areas may include cultural and heritage references, telecom dialing metadata, public institution directories, and other reusable civic reference datasets when source and licensing requirements are clear.
+Planned or future dataset areas may include cultural and heritage references, public institution directories, and other reusable civic reference datasets when source and licensing requirements are clear.
 
 ## Data Flow
 
@@ -49,10 +50,11 @@ The production website and public API documentation are live.
 
 Current active dataset work:
 
-- `data-geography` has a public source-backed seed release for governorates, districts, subdistricts, and localities.
-- `data-universities` is focused on reviewed public university identity data and related release artifacts.
-- `data-transport` has validated seed release artifacts for source-reviewed transport and trade locations, dated status snapshots, and high-level route observations.
-- `datasets-api` serves released dataset metadata, geography endpoints, university endpoints, source attribution, OpenAPI documentation, and localized response envelopes; transport endpoints are wired for deployment after the `data-transport` GitHub release is published.
+- `data-geography` has a released public source-backed dataset for governorates, districts, subdistricts, and localities.
+- `data-universities` has a released public higher education reference dataset with reviewed university identity data and related artifacts.
+- `data-transport` has a released public transport reference dataset with source-reviewed transport and trade locations, dated status snapshots, and high-level route observations.
+- `data-telecom` has an initial source-backed telecom numbering dataset for Syria country code `+963`, fixed area codes, public operator references, mobile prefixes, and reserved or private numbering ranges.
+- `datasets-api` serves released dataset metadata, geography endpoints, university endpoints, transport endpoints, source attribution, OpenAPI documentation, and localized response envelopes from pinned dataset releases. Telecom endpoints are not exposed yet.
 
 OpenSyria remains maintainer-led while dataset models, review policy, release workflow, and contribution quality gates stabilize.
 
@@ -122,6 +124,7 @@ Start with the repository-specific contribution guide:
 | `data-geography` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/data-geography/blob/main/CONTRIBUTING.md) | [`contributions/README.md`](https://github.com/Open-Syria/data-geography/blob/main/contributions/README.md) |
 | `data-universities` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/data-universities/blob/main/CONTRIBUTING.md) | [`contributions/README.md`](https://github.com/Open-Syria/data-universities/blob/main/contributions/README.md) |
 | `data-transport` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/data-transport/blob/main/CONTRIBUTING.md) | [`contributions/README.md`](https://github.com/Open-Syria/data-transport/blob/main/contributions/README.md) |
+| `data-telecom` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/data-telecom/blob/main/CONTRIBUTING.md) | [`contributions/README.md`](https://github.com/Open-Syria/data-telecom/blob/main/contributions/README.md) |
 | `datasets-api` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/datasets-api/blob/main/CONTRIBUTING.md) | [`docs/pull-request-workflow.md`](https://github.com/Open-Syria/datasets-api/blob/main/docs/pull-request-workflow.md) |
 | `website` | [`CONTRIBUTING.md`](https://github.com/Open-Syria/website/blob/main/CONTRIBUTING.md) | [`docs/pull-request-workflow.md`](https://github.com/Open-Syria/website/blob/main/docs/pull-request-workflow.md) |
 
@@ -144,12 +147,15 @@ It provides:
 
 Documentation is available at <https://api.opensyria.org/docs>.
 
+Telecom data is currently prepared in `data-telecom` release artifacts but is
+not yet exposed through public API endpoints.
+
 ## Roadmap
 
 Near-term priorities:
 
 1. Keep the production website and API deployment stable.
-2. Expand released geography, university, and transport coverage through reviewed source-backed updates.
+2. Expand released geography, university, transport, and telecom coverage through reviewed source-backed updates.
 3. Improve contributor workflows for dataset corrections and missing records.
 4. Add more generated export formats where useful.
 5. Publish clearer Arabic and English contributor guidance.
